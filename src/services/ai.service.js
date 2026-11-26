@@ -1,3 +1,5 @@
+require("dotenv").config();
+
 const { GoogleGenAI } = require("@google/genai");
 const {z} = require("zod");
 const { zodToJsonSchema } = require("zod-to-json-schema")
@@ -41,8 +43,10 @@ async function generateInterviewReport({ resume, selfDescription, jobDescription
                         Job Description: ${jobDescription}
 `
 
+
     const response = await ai.models.generateContent({
         model: "gemini-3-flash-preview",
+        // model: "gemini-3.8-flash",
         // model: "gemini-2.5-flash",
         contents: prompt,
         config: {
@@ -97,6 +101,7 @@ async function generateResumePdf({ resume, selfDescription, jobDescription }) {
 
     const response = await ai.models.generateContent({
         model: "gemini-3-flash-preview",
+        // model: "gemini-3.8-flash",
         contents: prompt,
         config: {
             responseMimeType: "application/json",

@@ -13,13 +13,36 @@ async function generateInterViewReportController(req, res) {
         jobDescription
     })
 
+    console.log("AI GENERATED REPORT:", interViewReportByAi);
+
+    // const interviewReport = await interviewReportModel.create({
+    //     user: req.user.id,
+    //     resume: resumeContent.text,
+    //     selfDescription,
+    //     jobDescription,
+    //     ...interViewReportByAi,
+
+    //     title: interViewReportByAi.position
+
+    //     // title: interViewReportByAi.title || interViewReportByAi.job_title
+    // })
+
     const interviewReport = await interviewReportModel.create({
-        user: req.user.id,
-        resume: resumeContent.text,
-        selfDescription,
-        jobDescription,
-        ...interViewReportByAi
-    })
+    user: req.user.id,
+
+    resume: resumeContent.text,
+    selfDescription,
+    jobDescription,
+
+    // Map AI response to MongoDB schema
+    title: interViewReportByAi.position,
+    matchScore: interViewReportByAi.job_fit_score,
+
+    technicalQuestions: interViewReportByAi.technicalQuestions || [],
+    behavioralQuestions: interViewReportByAi.behavioralQuestions || [],
+    skillGaps: interViewReportByAi.skillGaps || [],
+    preparationPlan: interViewReportByAi.preparationPlan || []
+})
 
     res.status(201).json({
         message: "Interview report generated successfully.",
