@@ -35,8 +35,8 @@ async function generateInterViewReportController(req, res) {
     jobDescription,
 
     // Map AI response to MongoDB schema
-    title: interViewReportByAi.position,
-    matchScore: interViewReportByAi.job_fit_score,
+    title: interViewReportByAi.title,
+    matchScore: interViewReportByAi.matchScore,
 
     technicalQuestions: interViewReportByAi.technicalQuestions || [],
     behavioralQuestions: interViewReportByAi.behavioralQuestions || [],
